@@ -8,10 +8,8 @@ if ( ! class_exists( __NAMESPACE__ . '\BPTL_PromoBanner' ) ) {
 
     class BPTL_PromoBanner {
         const DISMISSED_KEY   = 'bptl_promo_banner_dismissed_permanent';
-        const EXPIRATION_DATE = '2026-12-05 23:59:59';
 
-        /** Target landing URL */
-        const COUPON_URL      = 'https://bplugins.com/products/b-timeline/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026';
+        // End date, discount, Pro check and the target page come from Deal (inc/class-bptl-deal.php)
 
         public function __construct() {
             add_action( 'admin_enqueue_scripts',             [ $this, 'enqueue_font' ] );
@@ -71,15 +69,6 @@ if ( ! class_exists( __NAMESPACE__ . '\BPTL_PromoBanner' ) ) {
         }
 
         /**
-         * Check if current date is past December 5, 2026
-         */
-        private function is_expired(): bool {
-            $expiry_timestamp = strtotime( self::EXPIRATION_DATE );
-            $current_time     = time();
-            return ( $current_time > $expiry_timestamp );
-        }
-
-        /**
          * Check if current user has permanently dismissed the banner
          */
         private function is_dismissed(): bool {
@@ -95,21 +84,13 @@ if ( ! class_exists( __NAMESPACE__ . '\BPTL_PromoBanner' ) ) {
                 return true;
             }
 
-            // 2. Automatically remove after Dec 5, 2026
-            if ( $this->is_expired() ) {
+            // 2. Only while the sale runs and the site is not on Pro
+            if ( ! Deal::isActive() ) {
                 return true;
             }
 
             // 3. Never display again once dismissed by the user
             if ( $this->is_dismissed() ) {
-                return true;
-            }
-
-            // 4. Hide when the separate Pro plugin is active (not this free plugin)
-            if ( function_exists( 'tlgb_fs' ) && tlgb_fs()->can_use_premium_code() ) {
-                return true;
-            }
-            if ( function_exists( 'is_plugin_active' ) && is_plugin_active( 'timeline-block-block-pro/plugin.php' ) ) {
                 return true;
             }
 
@@ -482,7 +463,7 @@ if ( ! class_exists( __NAMESPACE__ . '\BPTL_PromoBanner' ) ) {
         public function render(): void {
             if ( $this->should_skip() ) { return; }
 
-            $coupon_url = esc_url( self::COUPON_URL );
+            $deal_url   = Deal::url();
             $icon_url   = esc_url( BPTL_PLUGIN_DIR . 'public/assets/images/pomo-icon.svg' );
             ?>
             <div id="bptl-promo-banner" class="notice bptl-promo-notice bptl-promo-banner-wrap">
@@ -499,7 +480,13 @@ if ( ! class_exists( __NAMESPACE__ . '\BPTL_PromoBanner' ) ) {
                 <div class="bptl-content-zone">
                     <div class="bptl-text-stack">
                         <div class="bptl-headline">
-                            <span><?php esc_html_e( 'Timeline Biggest Black Friday Sale is Live – Up to 45% OFF!', 'b-timeline' ); ?></span>
+                            <span><?php
+                                echo esc_html( sprintf(
+                                    /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                                    __( 'Timeline Biggest Black Friday Sale is Live – %s OFF!', 'b-timeline' ),
+                                    Deal::offText()
+                                ) );
+                            ?></span>
                         </div>
                         <div class="bptl-subheadline">
                             <span><?php esc_html_e( 'Upgrade to Timeline Pro at an exclusive Black Friday price! Unlock a powerful Gutenberg block, 9 extra themes, dynamic post timelines, custom icons, animations, and advanced styling!', 'b-timeline' ); ?></span>
@@ -514,7 +501,7 @@ if ( ! class_exists( __NAMESPACE__ . '\BPTL_PromoBanner' ) ) {
                     </div>
 
                     <!-- CTA Button -->
-                    <a href="<?php echo esc_url( $coupon_url ); ?>" target="_blank" rel="noopener noreferrer" class="bptl-btn-cta">
+                    <a href="<?php echo esc_url( $deal_url ); ?>" class="bptl-btn-cta">
                         <?php esc_html_e( 'Unlock PRO Features →', 'b-timeline' ); ?>
                     </a>
                 </div>

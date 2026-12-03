@@ -3,7 +3,7 @@
  * Plugin Name: Timeline
  * Plugin URI:  https://bplugins.com/
  * Description: Easily display interactive Data Timeline.
- * Version: 2.0.4
+ * Version: 2.0.5
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv3
@@ -18,11 +18,14 @@ if (!defined('ABSPATH')) {
 // SOME INITIAL SETUP 
 define('BPTL_PLUGIN_DIR', plugin_dir_url(__FILE__));
 define('BPTL_PLUGIN_PATH', plugin_dir_path(__FILE__));
-define('BPTL_VER', '2.0.4');
+define('BPTL_VER', '2.0.5');
 define('BPTL_PLUGIN_BASENAME', plugin_basename(__FILE__));
 
-// Black Friday promo banner & plugins-list promo link (admin only)
+// Black Friday sale page, promo banner & plugins-list promo link (admin only)
 if (is_admin()) {
+    // Sale facts and the "Black Friday" submenu; the banner and the link read from it
+    require_once BPTL_PLUGIN_PATH . 'inc/class-bptl-deal.php';
+
     if (file_exists(BPTL_PLUGIN_PATH . 'inc/class-bptl-promo-banner.php')) {
         require_once BPTL_PLUGIN_PATH . 'inc/class-bptl-promo-banner.php';
     }

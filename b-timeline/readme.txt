@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, prosanta10
 Tags: timeline, vertical timeline, horizontal timeline, roadmap, storytelling
 Tested up to: 7.1
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -230,6 +230,11 @@ Please report security bugs found in the source code of the Timeline – Create 
 
 
 == Changelog ==
+
+= 2.0.5 - 2 December 2026 =
+* **Added:** Black Friday deal page under the Timeline menu, with live sale prices and the coupon applied at checkout.
+* **Update:** The Black Friday promo banner and the Installed Plugins link now open the deal page and run until December 7, 2026.
+* **Fix:** The admin dashboard script no longer throws an error on pages without its container.
 
 = 2.0.4 - 18 November 2026 =
 * **Added:** Black Friday discount promo banner on the Help & Demos, All Timeline and Add New Timeline screens.

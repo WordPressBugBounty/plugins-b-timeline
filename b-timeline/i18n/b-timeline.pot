@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Timeline 2.0.4\n"
+"Project-Id-Version: Timeline 2.0.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-timeline\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T10:18:33+00:00\n"
+"POT-Creation-Date: 2026-12-02T04:48:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: b-timeline\n"
@@ -19,7 +19,7 @@ msgstr ""
 #: inc/class-bptl-admin.php:74
 #: inc/class-bptl-admin.php:75
 #: inc/class-bptl-admin.php:76
-#: inc/class-bptl-promo-banner.php:493
+#: inc/class-bptl-promo-banner.php:474
 msgid "Timeline"
 msgstr ""
 
@@ -43,8 +43,10 @@ msgstr ""
 msgid "http://bplugins.com"
 msgstr ""
 
-#: inc/class-bpl-promo-link.php:115
-msgid "Black Friday Sale – Up to 45% OFF!"
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: inc/class-bpl-promo-link.php:86
+#, php-format
+msgid "Get Pro Now and Save %s in this BFCM!"
 msgstr ""
 
 #: inc/class-bptl-admin.php:75
@@ -80,12 +82,12 @@ msgstr ""
 msgid "Timeline Options."
 msgstr ""
 
-#: inc/class-bptl-admin.php:203
-#: inc/class-bptl-admin.php:204
+#: inc/class-bptl-admin.php:206
+#: inc/class-bptl-admin.php:207
 msgid "Help & Demos"
 msgstr ""
 
-#: inc/class-bptl-admin.php:234
+#: inc/class-bptl-admin.php:237
 #, php-format
 msgid "If you like <strong> Timeline </strong> please leave us a <a href=\"%s\" target=\"_blank\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. "
 msgstr ""
@@ -99,47 +101,81 @@ msgstr ""
 msgid "Permission denied"
 msgstr ""
 
+#. translators: %d: Lifetime discount percentage.
+#: inc/class-bptl-deal.php:112
+#, php-format
+msgid "up to %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: inc/class-bptl-deal.php:114
+#, php-format
+msgid "%d%%"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: inc/class-bptl-deal.php:141
+#, php-format
+msgid "UP TO %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: inc/class-bptl-deal.php:143
+#, php-format
+msgid "%d%% OFF"
+msgstr ""
+
+#: inc/class-bptl-deal.php:147
+msgid "Black Friday Deal"
+msgstr ""
+
+#: inc/class-bptl-deal.php:148
+msgid "Black Friday"
+msgstr ""
+
 #: inc/class-bptl-options.php:717
 msgid "Unsaved settings are shown here as visitors would see them. Nothing is saved until you press Update."
 msgstr ""
 
-#: inc/class-bptl-promo-banner.php:502
-msgid "Timeline Biggest Black Friday Sale is Live – Up to 45% OFF!"
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: inc/class-bptl-promo-banner.php:486
+#, php-format
+msgid "Timeline Biggest Black Friday Sale is Live – %s OFF!"
 msgstr ""
 
-#: inc/class-bptl-promo-banner.php:505
+#: inc/class-bptl-promo-banner.php:492
 msgid "Upgrade to Timeline Pro at an exclusive Black Friday price! Unlock a powerful Gutenberg block, 9 extra themes, dynamic post timelines, custom icons, animations, and advanced styling!"
 msgstr ""
 
-#: inc/class-bptl-promo-banner.php:508
+#: inc/class-bptl-promo-banner.php:495
 msgid "9 Extra Timeline Themes"
 msgstr ""
 
-#: inc/class-bptl-promo-banner.php:509
+#: inc/class-bptl-promo-banner.php:496
 msgid "Dynamic Post & Accordion Timeline"
 msgstr ""
 
-#: inc/class-bptl-promo-banner.php:510
+#: inc/class-bptl-promo-banner.php:497
 msgid "Company History & Roadmap Blocks"
 msgstr ""
 
-#: inc/class-bptl-promo-banner.php:511
+#: inc/class-bptl-promo-banner.php:498
 msgid "Custom Icons & Animations"
 msgstr ""
 
-#: inc/class-bptl-promo-banner.php:512
+#: inc/class-bptl-promo-banner.php:499
 msgid "Advanced Styling & Layout Controls"
 msgstr ""
 
-#: inc/class-bptl-promo-banner.php:518
+#: inc/class-bptl-promo-banner.php:505
 msgid "Unlock PRO Features →"
 msgstr ""
 
-#: inc/class-bptl-promo-banner.php:525
+#: inc/class-bptl-promo-banner.php:512
 msgid "Dismiss"
 msgstr ""
 
-#: inc/class-bptl-promo-banner.php:526
+#: inc/class-bptl-promo-banner.php:513
 msgid "Dismiss banner"
 msgstr ""
 
@@ -198,4 +234,81 @@ msgstr ""
 #: admin/Components/Settings.js:64
 #: build/admin-dashboard.js:1
 msgid "Data will be preserved on uninstall"
+msgstr ""
+
+#: admin/utils/data.js:70
+#: build/admin-dashboard.js:1
+msgid "Black Friday · Cyber Monday"
+msgstr ""
+
+#: admin/utils/data.js:74
+#: build/admin-dashboard.js:1
+msgid "You are on the free version. Upgrade at our lowest price of the year and unlock 9 extra themes, Media Story, Company History, Roadmap and Dynamic Post timelines, custom icons and animations."
+msgstr ""
+
+#: admin/utils/data.js:80
+#: build/admin-dashboard.js:1
+msgid "9 Extra Theme Designs"
+msgstr ""
+
+#: admin/utils/data.js:80
+#: build/admin-dashboard.js:1
+msgid "Professional timeline layouts ready to use"
+msgstr ""
+
+#: admin/utils/data.js:81
+#: build/admin-dashboard.js:1
+msgid "Media Story Timeline"
+msgstr ""
+
+#: admin/utils/data.js:81
+#: build/admin-dashboard.js:1
+msgid "Image, video and lightbox on every step"
+msgstr ""
+
+#: admin/utils/data.js:82
+#: build/admin-dashboard.js:1
+msgid "Company History Timeline"
+msgstr ""
+
+#: admin/utils/data.js:82
+#: build/admin-dashboard.js:1
+msgid "Year-based navigation for your story"
+msgstr ""
+
+#: admin/utils/data.js:83
+#: build/admin-dashboard.js:1
+msgid "Product Roadmap Timeline"
+msgstr ""
+
+#: admin/utils/data.js:83
+#: build/admin-dashboard.js:1
+msgid "Statuses, progress bars and filters"
+msgstr ""
+
+#: admin/utils/data.js:84
+#: build/admin-dashboard.js:1
+msgid "Dynamic Post Timeline"
+msgstr ""
+
+#: admin/utils/data.js:84
+#: build/admin-dashboard.js:1
+msgid "Built from posts, taxonomies and authors"
+msgstr ""
+
+#: admin/utils/data.js:85
+#: build/admin-dashboard.js:1
+msgid "Animations & Custom Icons"
+msgstr ""
+
+#: admin/utils/data.js:85
+#: build/admin-dashboard.js:1
+msgid "Speed, delay and direction control"
+msgstr ""
+
+#. translators: %s: Last day of the sale.
+#: admin/utils/data.js:93
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "Sale ends %s. Prices are in USD."
 msgstr ""

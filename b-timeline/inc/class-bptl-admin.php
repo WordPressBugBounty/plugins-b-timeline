@@ -187,7 +187,10 @@ if(!class_exists('BTimelineAdmin')){
             wp_register_style('bptl-admin-style', BPTL_PLUGIN_DIR . '/public/assets/css/admin-style.css');
             wp_enqueue_style('bptl-admin-style');
         
-            if ("btimeline_page_dashboard" === $hook) {
+            // Help & Demos dashboard, and the Black Friday sale page (BPTL\Admin\Deal) that shares its script
+            $is_deal_page = class_exists('\BPTL\Admin\Deal') && false !== strpos($hook, \BPTL\Admin\Deal::SLUG);
+
+            if ("btimeline_page_dashboard" === $hook || $is_deal_page) {
                 $asset_path = BPTL_PLUGIN_PATH . 'build/admin-dashboard.asset.php';
                 $asset_file = file_exists($asset_path) ? include $asset_path : [];
                 $dependencies = (is_array($asset_file) && isset($asset_file['dependencies'])) ? $asset_file['dependencies'] : [];

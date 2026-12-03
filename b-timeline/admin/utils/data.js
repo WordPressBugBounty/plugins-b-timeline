@@ -1,3 +1,5 @@
+import { __, sprintf } from '@wordpress/i18n';
+
 const slug = "b-timeline";
 import { heroImage } from "./heroImage";
 
@@ -46,6 +48,54 @@ export const dashboardInfo = (info) => {
     }
   }
 }
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BPTL\Admin\Deal).
+export const dealPageInfo = (info) => {
+  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+  const { media, freemius } = dashboardInfo({ version });
+  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+  return {
+    name: 'Timeline',
+    version,
+    media,
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __('Black Friday · Cyber Monday', 'b-timeline'),
+      licenses: [1, 3, null],
+      featured: 'unlimited',
+      hero: {
+        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock 9 extra themes, Media Story, Company History, Roadmap and Dynamic Post timelines, custom icons and animations.', 'b-timeline')
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: 'lifetime',
+        items: [
+          { title: __('9 Extra Theme Designs', 'b-timeline'), description: __('Professional timeline layouts ready to use', 'b-timeline') },
+          { title: __('Media Story Timeline', 'b-timeline'), description: __('Image, video and lightbox on every step', 'b-timeline') },
+          { title: __('Company History Timeline', 'b-timeline'), description: __('Year-based navigation for your story', 'b-timeline') },
+          { title: __('Product Roadmap Timeline', 'b-timeline'), description: __('Statuses, progress bars and filters', 'b-timeline') },
+          { title: __('Dynamic Post Timeline', 'b-timeline'), description: __('Built from posts, taxonomies and authors', 'b-timeline') },
+          { title: __('Animations & Custom Icons', 'b-timeline'), description: __('Speed, delay and direction control', 'b-timeline') }
+        ]
+      },
+      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+      supportUrl: 'https://bplugins.com/support/',
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __('Sale ends %s. Prices are in USD.', 'b-timeline'),
+        endDate
+      )
+    }
+  };
+};
 
 const shortcodeTabIcon = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -163,6 +213,23 @@ export const welcomeInfo = (adminUrl = '/wp-admin/') => ({
   },
 
   changelogs: [
+    {
+      version: "2.0.5 - 2 December 2026",
+      type: "new",
+      list: [
+        "<strong>Added:</strong> Black Friday deal page under the Timeline menu, with live sale prices and the coupon applied at checkout.",
+        "<strong>Update:</strong> The Black Friday promo banner and the Installed Plugins link now open the deal page and run until December 7, 2026.",
+        "<strong>Fix:</strong> The admin dashboard script no longer throws an error on pages without its container."
+      ]
+    },
+    {
+      version: "2.0.4 - 18 November 2026",
+      type: "update",
+      list: [
+        "<strong>Added:</strong> Black Friday discount promo banner on the Help & Demos, All Timeline and Add New Timeline screens.",
+        "<strong>Added:</strong> Black Friday discount link in the Installed Plugins list."
+      ]
+    },
     {
       version: "2.0.3 - 31 August 2026",
       type: "update",

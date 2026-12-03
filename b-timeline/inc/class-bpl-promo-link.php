@@ -5,12 +5,9 @@
  * This file handles the promotional / discount link shown under the plugin name
  * in the WordPress "Installed Plugins" list (wp-admin/plugins.php).
  *
- * To update for future campaigns (e.g. BFCM, New Year, Summer Sale):
- * - Change EXPIRATION_DATE (e.g. '2026-12-05 23:59:59')
- * - Change PROMO_URL (campaign landing page)
- * - Change PROMO_TEXT (discount text)
- * - Change PROMO_COLOR (text color)
- * - Set ENABLED to false to turn off anytime
+ * The end date, discount, Pro check and target page come from Deal
+ * (inc/class-bptl-deal.php); change the sale there. Set ENABLED to false to
+ * turn this link off on its own.
  *
  * @package B_Timeline
  */
@@ -33,18 +30,6 @@ if ( ! class_exists( __NAMESPACE__ . '\BPTL_PromoLink' ) ) {
 
 		/** Set to false to disable this promo link anytime */
 		const ENABLED = true;
-
-		/** Expiration date: Link will automatically stop showing after this date & time */
-		const EXPIRATION_DATE = '2026-12-05 23:59:59';
-
-		/** Landing page link with campaign parameters */
-		const PROMO_URL = 'https://bplugins.com/products/b-timeline/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
-
-		/** Promotional link text */
-		const PROMO_TEXT = 'Black Friday Sale – Up to 45% OFF!';
-
-		/** Highlight color matching promotional style */
-		const PROMO_COLOR = '#ff7a00';
 
 		/** Basename of this free plugin */
 		private string $plugin_basename = '';
@@ -82,37 +67,25 @@ if ( ! class_exists( __NAMESPACE__ . '\BPTL_PromoLink' ) ) {
 				return false;
 			}
 
-			// Hide when the separate Pro plugin is active (not this free plugin)
-			if ( function_exists( 'tlgb_fs' ) && tlgb_fs()->can_use_premium_code() ) {
-				return false;
-			}
-			if ( function_exists( 'is_plugin_active' ) && is_plugin_active( 'timeline-block-block-pro/plugin.php' ) ) {
-				return false;
-			}
-
-			// Expiration check: Automatically stops showing after December 5, 2026
-			if ( ! empty( self::EXPIRATION_DATE ) ) {
-				$expiry_timestamp = strtotime( self::EXPIRATION_DATE );
-				$current_time     = time();
-				if ( $expiry_timestamp && $current_time > $expiry_timestamp ) {
-					return false;
-				}
-			}
-
-			return true;
+			// Only while the sale runs and the site is not on Pro
+			return Deal::isActive();
 		}
 
 		/**
-		 * Generate HTML markup for the promo link
+		 * Generate HTML markup for the promo link: opens the sale page in the same tab
 		 *
 		 * @return string
 		 */
 		private function get_promo_html(): string {
 			return sprintf(
-				'<a href="%s" target="_blank" rel="noopener noreferrer" style="color: %s; font-weight: bold;">%s</a>',
-				esc_url( self::PROMO_URL ),
-				esc_attr( self::PROMO_COLOR ),
-				esc_html__( 'Black Friday Sale – Up to 45% OFF!', 'b-timeline' )
+				'<a href="%s" style="%s">%s</a>',
+				esc_url( Deal::url() ),
+				'color: #dc2626; font-weight: 700;',
+				esc_html( sprintf(
+					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+					__( 'Get Pro Now and Save %s in this BFCM!', 'b-timeline' ),
+					Deal::offText()
+				) )
 			);
 		}
 
